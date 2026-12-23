@@ -2,14 +2,14 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.1">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Iraitz Montalbán">
 <meta name="description" content="Tutoriales y guías de ciencia de datos utilizando el lenguaje Julia.">
 
-<title>14&nbsp; El ciclo de vida completo – Ciencia de datos con Julia</title>
+<title>16&nbsp; El ciclo de vida completo – Ciencia de datos con Julia</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -82,10 +82,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-d5b4e69c7e37b49c6591bcc5116dd748.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-fddf54965718a2d74600cf90fe3e1416.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-4e90f41eb48ccc19302e779df997ed53.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -137,7 +137,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link href="../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
-<meta property="og:title" content="14&nbsp; El ciclo de vida completo – Ciencia de datos con Julia">
+<meta property="og:title" content="16&nbsp; El ciclo de vida completo – Ciencia de datos con Julia">
 <meta property="og:description" content="Tutoriales y guías de ciencia de datos utilizando el lenguaje Julia.">
 <meta property="og:image" content="https://iraitzm.github.io/ciencia-datos-julia/images/cover.png">
 <meta property="og:site_name" content="Ciencia de datos con Julia">
@@ -154,7 +154,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../parts/produccion/despliegue.html">Puesta en producción</a></li><li class="breadcrumb-item"><a href="../../parts/produccion/mlops.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">El ciclo de vida completo</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../parts/produccion/despliegue.html">Puesta en producción</a></li><li class="breadcrumb-item"><a href="../../parts/produccion/mlops.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">El ciclo de vida completo</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -290,29 +290,52 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Puesta en producción</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Modelado y evaluación</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../parts/modelado/modelos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Comparar familias de modelos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../parts/modelado/evaluacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Ajuste y evaluación con criterio</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Puesta en producción</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../parts/produccion/despliegue.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Del pipeline al servicio</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Del pipeline al servicio</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../parts/produccion/monitorizacion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Cuando el modelo se degrada</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Cuando el modelo se degrada</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../parts/produccion/mlops.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">El ciclo de vida completo</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">El ciclo de vida completo</span></span></a>
   </div>
 </li>
       </ul>
@@ -325,13 +348,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
  <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../parts/apendices/apendice_a_tabular.html" class="sidebar-item-text sidebar-link">
@@ -356,11 +379,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <h2 id="toc-title">Tabla de contenidos</h2>
    
   <ul>
-  <li><a href="#la-pregunta-que-hay-que-poder-responder" id="toc-la-pregunta-que-hay-que-poder-responder" class="nav-link active" data-scroll-target="#la-pregunta-que-hay-que-poder-responder"><span class="header-section-number">14.1</span> La pregunta que hay que poder responder</a></li>
-  <li><a href="#una-ficha-del-modelo" id="toc-una-ficha-del-modelo" class="nav-link" data-scroll-target="#una-ficha-del-modelo"><span class="header-section-number">14.2</span> Una ficha del modelo</a></li>
-  <li><a href="#herramientas-del-ecosistema" id="toc-herramientas-del-ecosistema" class="nav-link" data-scroll-target="#herramientas-del-ecosistema"><span class="header-section-number">14.3</span> Herramientas del ecosistema</a></li>
-  <li><a href="#una-lista-de-comprobación" id="toc-una-lista-de-comprobación" class="nav-link" data-scroll-target="#una-lista-de-comprobación"><span class="header-section-number">14.4</span> Una lista de comprobación</a></li>
-  <li><a href="#hasta-aquí" id="toc-hasta-aquí" class="nav-link" data-scroll-target="#hasta-aquí"><span class="header-section-number">14.5</span> Hasta aquí</a></li>
+  <li><a href="#la-pregunta-que-hay-que-poder-responder" id="toc-la-pregunta-que-hay-que-poder-responder" class="nav-link active" data-scroll-target="#la-pregunta-que-hay-que-poder-responder"><span class="header-section-number">16.1</span> La pregunta que hay que poder responder</a></li>
+  <li><a href="#una-ficha-del-modelo" id="toc-una-ficha-del-modelo" class="nav-link" data-scroll-target="#una-ficha-del-modelo"><span class="header-section-number">16.2</span> Una ficha del modelo</a></li>
+  <li><a href="#herramientas-del-ecosistema" id="toc-herramientas-del-ecosistema" class="nav-link" data-scroll-target="#herramientas-del-ecosistema"><span class="header-section-number">16.3</span> Herramientas del ecosistema</a></li>
+  <li><a href="#una-lista-de-comprobación" id="toc-una-lista-de-comprobación" class="nav-link" data-scroll-target="#una-lista-de-comprobación"><span class="header-section-number">16.4</span> Una lista de comprobación</a></li>
+  <li><a href="#hasta-aquí" id="toc-hasta-aquí" class="nav-link" data-scroll-target="#hasta-aquí"><span class="header-section-number">16.5</span> Hasta aquí</a></li>
   </ul>
 </nav>
     </div>
@@ -370,9 +393,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLKHBRCG" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../parts/produccion/despliegue.html">Puesta en producción</a></li><li class="breadcrumb-item"><a href="../../parts/produccion/mlops.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">El ciclo de vida completo</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../parts/produccion/despliegue.html">Puesta en producción</a></li><li class="breadcrumb-item"><a href="../../parts/produccion/mlops.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">El ciclo de vida completo</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">El ciclo de vida completo</span></h1>
+<h1 class="title"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">El ciclo de vida completo</span></h1>
 </div>
 
 
@@ -417,8 +440,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 </div>
 <p>A la disciplina que se ocupa de que ese bucle sea repetible, trazable y automatizable se le llama <strong>MLOps</strong>. No es una tecnología concreta ni un producto que se compre: es el conjunto de prácticas que hacen que la pregunta “¿de dónde salió este modelo?” tenga respuesta.</p>
-<section id="la-pregunta-que-hay-que-poder-responder" class="level2" data-number="14.1">
-<h2 data-number="14.1" class="anchored" data-anchor-id="la-pregunta-que-hay-que-poder-responder"><span class="header-section-number">14.1</span> La pregunta que hay que poder responder</h2>
+<section id="la-pregunta-que-hay-que-poder-responder" class="level2" data-number="16.1">
+<h2 data-number="16.1" class="anchored" data-anchor-id="la-pregunta-que-hay-que-poder-responder"><span class="header-section-number">16.1</span> La pregunta que hay que poder responder</h2>
 <p>Imaginad que un modelo en producción toma una decisión discutible y alguien la reclama. Seis meses después hay que explicar cómo se llegó a ella. Para responder hacen falta cuatro cosas, y las cuatro tienen que estar versionadas:</p>
 <table class="caption-top table">
 <colgroup>
@@ -471,8 +494,8 @@ Nota
 </div>
 </div>
 </section>
-<section id="una-ficha-del-modelo" class="level2" data-number="14.2">
-<h2 data-number="14.2" class="anchored" data-anchor-id="una-ficha-del-modelo"><span class="header-section-number">14.2</span> Una ficha del modelo</h2>
+<section id="una-ficha-del-modelo" class="level2" data-number="16.2">
+<h2 data-number="16.2" class="anchored" data-anchor-id="una-ficha-del-modelo"><span class="header-section-number">16.2</span> Una ficha del modelo</h2>
 <p>La forma más barata de empezar a ser trazable es que cada modelo entrenado escriba, junto a sus parámetros, un fichero con las circunstancias en las que nació. No requiere ninguna infraestructura y responde a la mayoría de las preguntas incómodas.</p>
 <div id="4" class="cell" data-execution_count="1">
 <details class="code-fold">
@@ -502,7 +525,7 @@ Nota
 <span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>acierto <span class="op">=</span> <span class="fu">accuracy</span>(<span class="fu">predict_mode</span>(mach, Xtest), ytest)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>0.7798507462686567</code></pre>
+<pre><code>0.7873134328358209</code></pre>
 </div>
 </div>
 <p>Recogemos el estado del entorno de forma programática, sin escribirlo a mano en ningún sitio donde pueda quedarse obsoleto.</p>
@@ -545,11 +568,11 @@ Nota
 <span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"métricas : "</span>, ficha[<span class="st">"metricas"</span>])</span>
 <span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"paquetes : "</span>, <span class="fu">length</span>(ficha[<span class="st">"dependencias"</span>]), <span class="st">" dependencias directas registradas"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>julia    : 1.12.6
-commit   : 9b987ae
+<pre><code>julia    : 1.13.5
+commit   : df3c96b
 semilla  : 1234
-métricas : Dict("accuracy" =&gt; 0.7799)
-paquetes : 19 dependencias directas registradas</code></pre>
+métricas : Dict("accuracy" =&gt; 0.7873)
+paquetes : 22 dependencias directas registradas</code></pre>
 </div>
 </div>
 <p>Y la guardamos junto al modelo, en el mismo directorio y con el mismo destino.</p>
@@ -587,8 +610,8 @@ paquetes : 19 dependencias directas registradas</code></pre>
 </div>
 </div>
 </section>
-<section id="herramientas-del-ecosistema" class="level2" data-number="14.3">
-<h2 data-number="14.3" class="anchored" data-anchor-id="herramientas-del-ecosistema"><span class="header-section-number">14.3</span> Herramientas del ecosistema</h2>
+<section id="herramientas-del-ecosistema" class="level2" data-number="16.3">
+<h2 data-number="16.3" class="anchored" data-anchor-id="herramientas-del-ecosistema"><span class="header-section-number">16.3</span> Herramientas del ecosistema</h2>
 <p>Cuando la ficha en JSON se queda corta, porque hay que comparar decenas de experimentos, el paso siguiente es un sistema de seguimiento:</p>
 <ul>
 <li><a href="https://github.com/JuliaAI/MLFlowClient.jl">MLFlowClient.jl</a> permite registrar parámetros, métricas y artefactos contra un servidor MLflow, que es el estándar de facto y con el que probablemente ya trabaje el resto del equipo.</li>
@@ -609,8 +632,8 @@ paquetes : 19 dependencias directas registradas</code></pre>
 </div>
 </div>
 </section>
-<section id="una-lista-de-comprobación" class="level2" data-number="14.4">
-<h2 data-number="14.4" class="anchored" data-anchor-id="una-lista-de-comprobación"><span class="header-section-number">14.4</span> Una lista de comprobación</h2>
+<section id="una-lista-de-comprobación" class="level2" data-number="16.4">
+<h2 data-number="16.4" class="anchored" data-anchor-id="una-lista-de-comprobación"><span class="header-section-number">16.4</span> Una lista de comprobación</h2>
 <p>A modo de resumen de todo lo que hemos ido construyendo, esto es lo que debería poder afirmarse de un proyecto antes de considerarlo listo para producción:</p>
 <ul class="task-list">
 <li><label><input type="checkbox">El entorno se reproduce con <code>Pkg.instantiate()</code> desde un <code>Manifest.toml</code> versionado.</label></li>
@@ -626,9 +649,9 @@ paquetes : 19 dependencias directas registradas</code></pre>
 </ul>
 <p>Ninguno de esos puntos es exótico y casi todos cuestan poco si se plantean desde el principio. Lo caro es añadirlos después, cuando ya hay un modelo en producción del que nadie sabe muy bien de dónde salió.</p>
 </section>
-<section id="hasta-aquí" class="level2" data-number="14.5">
-<h2 data-number="14.5" class="anchored" data-anchor-id="hasta-aquí"><span class="header-section-number">14.5</span> Hasta aquí</h2>
-<p>Con esta parte cerramos el recorrido completo del ciclo de vida, desde leer un CSV hasta vigilar un modelo desplegado, sin salir de Julia en ningún momento. Quedan pendientes las fases de modelado y evaluación, que desarrollaremos con detalle en próximas entregas: comparar familias de modelos, ajustar hiperparámetros y elegir métricas con criterio.</p>
+<section id="hasta-aquí" class="level2" data-number="16.5">
+<h2 data-number="16.5" class="anchored" data-anchor-id="hasta-aquí"><span class="header-section-number">16.5</span> Hasta aquí</h2>
+<p>Con esta parte cerramos el recorrido completo del ciclo de vida, desde leer un CSV hasta vigilar un modelo desplegado, sin salir de Julia en ningún momento. Si quieres profundizar en el contraste de rendimiento frente a Python en datos tabulares y <em>deep learning</em>, puedes continuar con los apéndices al final del libro.</p>
 
 
 </section>
@@ -1037,7 +1060,7 @@ paquetes : 19 dependencias directas registradas</code></pre>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../../parts/produccion/monitorizacion.html" class="pagination-link" aria-label="Cuando el modelo se degrada">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Cuando el modelo se degrada</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Cuando el modelo se degrada</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

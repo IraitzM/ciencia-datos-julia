@@ -2,14 +2,14 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.1">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Iraitz Montalbán">
 <meta name="description" content="Tutoriales y guías de ciencia de datos utilizando el lenguaje Julia.">
 
-<title>13&nbsp; Cuando el modelo se degrada – Ciencia de datos con Julia</title>
+<title>15&nbsp; Cuando el modelo se degrada – Ciencia de datos con Julia</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -82,10 +82,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-d5b4e69c7e37b49c6591bcc5116dd748.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-fddf54965718a2d74600cf90fe3e1416.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-4e90f41eb48ccc19302e779df997ed53.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -134,7 +134,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="keywords" content="Julia, Ciencia de Datos, Visualización, Machine Learning">
 
 
-<meta property="og:title" content="13&nbsp; Cuando el modelo se degrada – Ciencia de datos con Julia">
+<meta property="og:title" content="15&nbsp; Cuando el modelo se degrada – Ciencia de datos con Julia">
 <meta property="og:description" content="Tutoriales y guías de ciencia de datos utilizando el lenguaje Julia.">
 <meta property="og:image" content="https://iraitzm.github.io/ciencia-datos-julia/images/cover.png">
 <meta property="og:site_name" content="Ciencia de datos con Julia">
@@ -151,7 +151,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../parts/produccion/despliegue.html">Puesta en producción</a></li><li class="breadcrumb-item"><a href="../../parts/produccion/monitorizacion.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Cuando el modelo se degrada</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../parts/produccion/despliegue.html">Puesta en producción</a></li><li class="breadcrumb-item"><a href="../../parts/produccion/monitorizacion.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Cuando el modelo se degrada</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -287,29 +287,52 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Puesta en producción</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Modelado y evaluación</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../parts/modelado/modelos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Comparar familias de modelos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../parts/modelado/evaluacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Ajuste y evaluación con criterio</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Puesta en producción</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../parts/produccion/despliegue.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Del pipeline al servicio</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Del pipeline al servicio</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../parts/produccion/monitorizacion.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Cuando el modelo se degrada</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Cuando el modelo se degrada</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../parts/produccion/mlops.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">El ciclo de vida completo</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">El ciclo de vida completo</span></span></a>
   </div>
 </li>
       </ul>
@@ -322,13 +345,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
  <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../parts/apendices/apendice_a_tabular.html" class="sidebar-item-text sidebar-link">
@@ -353,11 +376,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <h2 id="toc-title">Tabla de contenidos</h2>
    
   <ul>
-  <li><a href="#dos-formas-de-degradarse" id="toc-dos-formas-de-degradarse" class="nav-link active" data-scroll-target="#dos-formas-de-degradarse"><span class="header-section-number">13.1</span> Dos formas de degradarse</a></li>
-  <li><a href="#detectar-deriva-en-las-entradas" id="toc-detectar-deriva-en-las-entradas" class="nav-link" data-scroll-target="#detectar-deriva-en-las-entradas"><span class="header-section-number">13.2</span> Detectar deriva en las entradas</a></li>
-  <li><a href="#vigilar-también-la-salida" id="toc-vigilar-también-la-salida" class="nav-link" data-scroll-target="#vigilar-también-la-salida"><span class="header-section-number">13.3</span> Vigilar también la salida</a></li>
-  <li><a href="#qué-monitorizar-en-la-práctica" id="toc-qué-monitorizar-en-la-práctica" class="nav-link" data-scroll-target="#qué-monitorizar-en-la-práctica"><span class="header-section-number">13.4</span> Qué monitorizar en la práctica</a></li>
-  <li><a href="#cuándo-reentrenar" id="toc-cuándo-reentrenar" class="nav-link" data-scroll-target="#cuándo-reentrenar"><span class="header-section-number">13.5</span> Cuándo reentrenar</a></li>
+  <li><a href="#dos-formas-de-degradarse" id="toc-dos-formas-de-degradarse" class="nav-link active" data-scroll-target="#dos-formas-de-degradarse"><span class="header-section-number">15.1</span> Dos formas de degradarse</a></li>
+  <li><a href="#detectar-deriva-en-las-entradas" id="toc-detectar-deriva-en-las-entradas" class="nav-link" data-scroll-target="#detectar-deriva-en-las-entradas"><span class="header-section-number">15.2</span> Detectar deriva en las entradas</a></li>
+  <li><a href="#vigilar-también-la-salida" id="toc-vigilar-también-la-salida" class="nav-link" data-scroll-target="#vigilar-también-la-salida"><span class="header-section-number">15.3</span> Vigilar también la salida</a></li>
+  <li><a href="#qué-monitorizar-en-la-práctica" id="toc-qué-monitorizar-en-la-práctica" class="nav-link" data-scroll-target="#qué-monitorizar-en-la-práctica"><span class="header-section-number">15.4</span> Qué monitorizar en la práctica</a></li>
+  <li><a href="#cuándo-reentrenar" id="toc-cuándo-reentrenar" class="nav-link" data-scroll-target="#cuándo-reentrenar"><span class="header-section-number">15.5</span> Cuándo reentrenar</a></li>
   </ul>
 </nav>
     </div>
@@ -367,9 +390,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLKHBRCG" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../parts/produccion/despliegue.html">Puesta en producción</a></li><li class="breadcrumb-item"><a href="../../parts/produccion/monitorizacion.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Cuando el modelo se degrada</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../parts/produccion/despliegue.html">Puesta en producción</a></li><li class="breadcrumb-item"><a href="../../parts/produccion/monitorizacion.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Cuando el modelo se degrada</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Cuando el modelo se degrada</span></h1>
+<h1 class="title"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Cuando el modelo se degrada</span></h1>
 </div>
 
 
@@ -423,8 +446,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <pre><code>623</code></pre>
 </div>
 </div>
-<section id="dos-formas-de-degradarse" class="level2" data-number="13.1">
-<h2 data-number="13.1" class="anchored" data-anchor-id="dos-formas-de-degradarse"><span class="header-section-number">13.1</span> Dos formas de degradarse</h2>
+<section id="dos-formas-de-degradarse" class="level2" data-number="15.1">
+<h2 data-number="15.1" class="anchored" data-anchor-id="dos-formas-de-degradarse"><span class="header-section-number">15.1</span> Dos formas de degradarse</h2>
 <p>Conviene distinguirlas porque tienen causas y remedios distintos.</p>
 <p><strong>Deriva de datos</strong> (<em>data drift</em>): cambia la distribución de lo que entra. El modelo sigue siendo tan válido como antes, pero recibe casos que no se parecen a los que vio entrenando y sobre los que, por tanto, extrapola. Si un modelo se entrenó con pasajeros de entre 20 y 40 años y de pronto empiezan a llegar octogenarios, el modelo no está roto: está opinando sobre territorio desconocido.</p>
 <p><strong>Deriva de concepto</strong> (<em>concept drift</em>): cambia la relación entre las entradas y lo que queremos predecir. Las entradas pueden parecer las mismas, pero lo que significan ya no. Un modelo de detección de fraude entrenado antes de que apareciera un tipo nuevo de estafa sufre esto: las transacciones se ven igual, pero la etiqueta correcta ha cambiado.</p>
@@ -444,8 +467,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 </div>
 </section>
-<section id="detectar-deriva-en-las-entradas" class="level2" data-number="13.2">
-<h2 data-number="13.2" class="anchored" data-anchor-id="detectar-deriva-en-las-entradas"><span class="header-section-number">13.2</span> Detectar deriva en las entradas</h2>
+<section id="detectar-deriva-en-las-entradas" class="level2" data-number="15.2">
+<h2 data-number="15.2" class="anchored" data-anchor-id="detectar-deriva-en-las-entradas"><span class="header-section-number">15.2</span> Detectar deriva en las entradas</h2>
 <p>La pregunta es si dos muestras proceden de la misma distribución. Para una variable continua, el test de Kolmogorov-Smirnov compara las distribuciones acumuladas de ambas y nos da un p-valor.</p>
 <p>Tomamos como referencia las edades del entrenamiento y simulamos dos lotes de producción: uno que se comporta con normalidad y otro en el que la población ha envejecido doce años.</p>
 <div id="6" class="cell" data-execution_count="1">
@@ -507,8 +530,8 @@ female   referencia 0.358   lote 0.34   variación 0.018</code></pre>
 </div>
 </div>
 </section>
-<section id="vigilar-también-la-salida" class="level2" data-number="13.3">
-<h2 data-number="13.3" class="anchored" data-anchor-id="vigilar-también-la-salida"><span class="header-section-number">13.3</span> Vigilar también la salida</h2>
+<section id="vigilar-también-la-salida" class="level2" data-number="15.3">
+<h2 data-number="15.3" class="anchored" data-anchor-id="vigilar-también-la-salida"><span class="header-section-number">15.3</span> Vigilar también la salida</h2>
 <p>Las entradas pueden pasar todos los controles y aun así estar ocurriendo algo raro. La distribución de las probabilidades que el modelo emite es un indicador barato y sorprendentemente informativo, porque resume el efecto conjunto de todas las variables.</p>
 <div id="12" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>probs_referencia <span class="op">=</span> [<span class="fu">pdf</span>(p, <span class="fl">1</span>) for p <span class="kw">in</span> <span class="fu">predict</span>(mach, Xtrain)]</span>
@@ -525,8 +548,8 @@ KS sobre salidas p = 0.8225</code></pre>
 </div>
 <p>Si la media de las probabilidades predichas se desplaza de forma sostenida, algo ha cambiado aguas arriba aunque ninguna variable por separado haya disparado una alerta.</p>
 </section>
-<section id="qué-monitorizar-en-la-práctica" class="level2" data-number="13.4">
-<h2 data-number="13.4" class="anchored" data-anchor-id="qué-monitorizar-en-la-práctica"><span class="header-section-number">13.4</span> Qué monitorizar en la práctica</h2>
+<section id="qué-monitorizar-en-la-práctica" class="level2" data-number="15.4">
+<h2 data-number="15.4" class="anchored" data-anchor-id="qué-monitorizar-en-la-práctica"><span class="header-section-number">15.4</span> Qué monitorizar en la práctica</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -575,8 +598,8 @@ KS sobre salidas p = 0.8225</code></pre>
 </table>
 <p>Las tres primeras filas se suelen olvidar y son las que más pronto avisan. Un aumento repentino de valores ausentes en una columna casi nunca significa que el mundo haya cambiado: significa que alguien ha modificado una tabla aguas arriba.</p>
 </section>
-<section id="cuándo-reentrenar" class="level2" data-number="13.5">
-<h2 data-number="13.5" class="anchored" data-anchor-id="cuándo-reentrenar"><span class="header-section-number">13.5</span> Cuándo reentrenar</h2>
+<section id="cuándo-reentrenar" class="level2" data-number="15.5">
+<h2 data-number="15.5" class="anchored" data-anchor-id="cuándo-reentrenar"><span class="header-section-number">15.5</span> Cuándo reentrenar</h2>
 <p>Detectada la deriva, la respuesta habitual es reentrenar con datos recientes. Hay varias políticas y ninguna es universalmente correcta:</p>
 <ul>
 <li><strong>Por calendario</strong>: reentrenar cada mes o cada trimestre. Simple y predecible, pero reentrena aunque no haga falta y llega tarde si la deriva es brusca.</li>
@@ -1010,12 +1033,12 @@ KS sobre salidas p = 0.8225</code></pre>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../../parts/produccion/despliegue.html" class="pagination-link" aria-label="Del pipeline al servicio">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Del pipeline al servicio</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Del pipeline al servicio</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../../parts/produccion/mlops.html" class="pagination-link" aria-label="El ciclo de vida completo">
-        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">El ciclo de vida completo</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">El ciclo de vida completo</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

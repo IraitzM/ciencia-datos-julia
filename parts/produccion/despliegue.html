@@ -2,14 +2,14 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.1">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Iraitz Montalbán">
 <meta name="description" content="Tutoriales y guías de ciencia de datos utilizando el lenguaje Julia.">
 
-<title>12&nbsp; Del pipeline al servicio – Ciencia de datos con Julia</title>
+<title>14&nbsp; Del pipeline al servicio – Ciencia de datos con Julia</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -74,7 +74,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
 <link href="../../parts/produccion/monitorizacion.html" rel="next">
-<link href="../../parts/preparacion/pipelines.html" rel="prev">
+<link href="../../parts/modelado/evaluacion.html" rel="prev">
 <link href="../../images/cover.png" rel="icon" type="image/png">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -82,10 +82,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-d5b4e69c7e37b49c6591bcc5116dd748.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-fddf54965718a2d74600cf90fe3e1416.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-4e90f41eb48ccc19302e779df997ed53.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -137,7 +137,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link href="../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
-<meta property="og:title" content="12&nbsp; Del pipeline al servicio – Ciencia de datos con Julia">
+<meta property="og:title" content="14&nbsp; Del pipeline al servicio – Ciencia de datos con Julia">
 <meta property="og:description" content="Tutoriales y guías de ciencia de datos utilizando el lenguaje Julia.">
 <meta property="og:image" content="https://iraitzm.github.io/ciencia-datos-julia/images/cover.png">
 <meta property="og:site_name" content="Ciencia de datos con Julia">
@@ -154,7 +154,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../parts/produccion/despliegue.html">Puesta en producción</a></li><li class="breadcrumb-item"><a href="../../parts/produccion/despliegue.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Del pipeline al servicio</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../parts/produccion/despliegue.html">Puesta en producción</a></li><li class="breadcrumb-item"><a href="../../parts/produccion/despliegue.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Del pipeline al servicio</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -290,29 +290,52 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Puesta en producción</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Modelado y evaluación</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../parts/modelado/modelos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Comparar familias de modelos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../parts/modelado/evaluacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Ajuste y evaluación con criterio</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Puesta en producción</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../parts/produccion/despliegue.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Del pipeline al servicio</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Del pipeline al servicio</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../parts/produccion/monitorizacion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Cuando el modelo se degrada</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Cuando el modelo se degrada</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../parts/produccion/mlops.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">El ciclo de vida completo</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">El ciclo de vida completo</span></span></a>
   </div>
 </li>
       </ul>
@@ -325,13 +348,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
  <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../parts/apendices/apendice_a_tabular.html" class="sidebar-item-text sidebar-link">
@@ -356,13 +379,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <h2 id="toc-title">Tabla de contenidos</h2>
    
   <ul>
-  <li><a href="#guardar-el-modelo" id="toc-guardar-el-modelo" class="nav-link active" data-scroll-target="#guardar-el-modelo"><span class="header-section-number">12.1</span> Guardar el modelo</a></li>
-  <li><a href="#recuperarlo" id="toc-recuperarlo" class="nav-link" data-scroll-target="#recuperarlo"><span class="header-section-number">12.2</span> Recuperarlo</a></li>
-  <li><a href="#predecir-sobre-datos-nuevos" id="toc-predecir-sobre-datos-nuevos" class="nav-link" data-scroll-target="#predecir-sobre-datos-nuevos"><span class="header-section-number">12.3</span> Predecir sobre datos nuevos</a></li>
-  <li><a href="#qué-tiene-que-viajar-con-el-modelo" id="toc-qué-tiene-que-viajar-con-el-modelo" class="nav-link" data-scroll-target="#qué-tiene-que-viajar-con-el-modelo"><span class="header-section-number">12.4</span> Qué tiene que viajar con el modelo</a></li>
-  <li><a href="#exponerlo-como-servicio" id="toc-exponerlo-como-servicio" class="nav-link" data-scroll-target="#exponerlo-como-servicio"><span class="header-section-number">12.5</span> Exponerlo como servicio</a></li>
-  <li><a href="#empaquetar-en-lugar-de-improvisar" id="toc-empaquetar-en-lugar-de-improvisar" class="nav-link" data-scroll-target="#empaquetar-en-lugar-de-improvisar"><span class="header-section-number">12.6</span> Empaquetar en lugar de improvisar</a></li>
-  <li><a href="#y-el-argumento-de-los-dos-lenguajes" id="toc-y-el-argumento-de-los-dos-lenguajes" class="nav-link" data-scroll-target="#y-el-argumento-de-los-dos-lenguajes"><span class="header-section-number">12.7</span> Y el argumento de los dos lenguajes</a></li>
+  <li><a href="#guardar-el-modelo" id="toc-guardar-el-modelo" class="nav-link active" data-scroll-target="#guardar-el-modelo"><span class="header-section-number">14.1</span> Guardar el modelo</a></li>
+  <li><a href="#recuperarlo" id="toc-recuperarlo" class="nav-link" data-scroll-target="#recuperarlo"><span class="header-section-number">14.2</span> Recuperarlo</a></li>
+  <li><a href="#predecir-sobre-datos-nuevos" id="toc-predecir-sobre-datos-nuevos" class="nav-link" data-scroll-target="#predecir-sobre-datos-nuevos"><span class="header-section-number">14.3</span> Predecir sobre datos nuevos</a></li>
+  <li><a href="#qué-tiene-que-viajar-con-el-modelo" id="toc-qué-tiene-que-viajar-con-el-modelo" class="nav-link" data-scroll-target="#qué-tiene-que-viajar-con-el-modelo"><span class="header-section-number">14.4</span> Qué tiene que viajar con el modelo</a></li>
+  <li><a href="#exponerlo-como-servicio" id="toc-exponerlo-como-servicio" class="nav-link" data-scroll-target="#exponerlo-como-servicio"><span class="header-section-number">14.5</span> Exponerlo como servicio</a></li>
+  <li><a href="#empaquetar-en-lugar-de-improvisar" id="toc-empaquetar-en-lugar-de-improvisar" class="nav-link" data-scroll-target="#empaquetar-en-lugar-de-improvisar"><span class="header-section-number">14.6</span> Empaquetar en lugar de improvisar</a></li>
+  <li><a href="#y-el-argumento-de-los-dos-lenguajes" id="toc-y-el-argumento-de-los-dos-lenguajes" class="nav-link" data-scroll-target="#y-el-argumento-de-los-dos-lenguajes"><span class="header-section-number">14.7</span> Y el argumento de los dos lenguajes</a></li>
   </ul>
 </nav>
     </div>
@@ -372,9 +395,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLKHBRCG" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../parts/produccion/despliegue.html">Puesta en producción</a></li><li class="breadcrumb-item"><a href="../../parts/produccion/despliegue.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Del pipeline al servicio</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../parts/produccion/despliegue.html">Puesta en producción</a></li><li class="breadcrumb-item"><a href="../../parts/produccion/despliegue.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Del pipeline al servicio</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Del pipeline al servicio</span></h1>
+<h1 class="title"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Del pipeline al servicio</span></h1>
 </div>
 
 
@@ -448,8 +471,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <pre><code>0.7798507462686567</code></pre>
 </div>
 </div>
-<section id="guardar-el-modelo" class="level2" data-number="12.1">
-<h2 data-number="12.1" class="anchored" data-anchor-id="guardar-el-modelo"><span class="header-section-number">12.1</span> Guardar el modelo</h2>
+<section id="guardar-el-modelo" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="guardar-el-modelo"><span class="header-section-number">14.1</span> Guardar el modelo</h2>
 <p>MLJ serializa la máquina entera, con los parámetros aprendidos por cada etapa.</p>
 <div id="6" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>ruta_modelo <span class="op">=</span> <span class="fu">joinpath</span>(<span class="fu">mktempdir</span>(), <span class="st">"modelo_titanic.jls"</span>)</span>
@@ -476,8 +499,8 @@ Nota
 </div>
 </div>
 </section>
-<section id="recuperarlo" class="level2" data-number="12.2">
-<h2 data-number="12.2" class="anchored" data-anchor-id="recuperarlo"><span class="header-section-number">12.2</span> Recuperarlo</h2>
+<section id="recuperarlo" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="recuperarlo"><span class="header-section-number">14.2</span> Recuperarlo</h2>
 <p>En otro proceso, otra máquina u otro momento, se carga pasando la ruta a <code>machine</code>.</p>
 <div id="8" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>mach_cargado <span class="op">=</span> <span class="fu">machine</span>(ruta_modelo)</span>
@@ -492,8 +515,8 @@ Nota
 </div>
 <p>Idénticas. Esa igualdad es la propiedad que hace que un despliegue sea fiable: lo que se evaluó es exactamente lo que se sirve.</p>
 </section>
-<section id="predecir-sobre-datos-nuevos" class="level2" data-number="12.3">
-<h2 data-number="12.3" class="anchored" data-anchor-id="predecir-sobre-datos-nuevos"><span class="header-section-number">12.3</span> Predecir sobre datos nuevos</h2>
+<section id="predecir-sobre-datos-nuevos" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="predecir-sobre-datos-nuevos"><span class="header-section-number">14.3</span> Predecir sobre datos nuevos</h2>
 <p>Aquí aparece el primer problema real del despliegue, y merece la pena verlo fallar. Lo intuitivo sería construir la fila del pasajero y pedir la predicción:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>pasajera <span class="op">=</span> <span class="fu">DataFrame</span>(</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    Pclass <span class="op">=</span> [<span class="fl">1</span>], Sex <span class="op">=</span> [<span class="st">"female"</span>], Age <span class="op">=</span> [<span class="fl">29.0</span>],</span>
@@ -573,8 +596,8 @@ Nota
 </div>
 <p>Que el pipeline sepa qué hacer con un dato ausente en producción, y que lo haga con el mismo criterio con el que se entrenó, es exactamente la ventaja de haber metido la imputación dentro de la cadena en lugar de tratarla como un paso previo.</p>
 </section>
-<section id="qué-tiene-que-viajar-con-el-modelo" class="level2" data-number="12.4">
-<h2 data-number="12.4" class="anchored" data-anchor-id="qué-tiene-que-viajar-con-el-modelo"><span class="header-section-number">12.4</span> Qué tiene que viajar con el modelo</h2>
+<section id="qué-tiene-que-viajar-con-el-modelo" class="level2" data-number="14.4">
+<h2 data-number="14.4" class="anchored" data-anchor-id="qué-tiene-que-viajar-con-el-modelo"><span class="header-section-number">14.4</span> Qué tiene que viajar con el modelo</h2>
 <p>El fichero <code>.jls</code> no basta para reproducir el servicio. Para levantarlo en otra máquina hace falta:</p>
 <table class="caption-top table">
 <colgroup>
@@ -608,8 +631,8 @@ Nota
 </table>
 <p>El segundo punto es el que más disgustos da. Un fichero serializado con una versión de MLJ y leído con otra puede fallar, o peor, cargar mal. Aquí es donde el <code>Manifest.toml</code> que llevamos versionando desde el principio del libro deja de ser una buena práctica abstracta y se convierte en el requisito que hace que el despliegue funcione.</p>
 </section>
-<section id="exponerlo-como-servicio" class="level2" data-number="12.5">
-<h2 data-number="12.5" class="anchored" data-anchor-id="exponerlo-como-servicio"><span class="header-section-number">12.5</span> Exponerlo como servicio</h2>
+<section id="exponerlo-como-servicio" class="level2" data-number="14.5">
+<h2 data-number="14.5" class="anchored" data-anchor-id="exponerlo-como-servicio"><span class="header-section-number">14.5</span> Exponerlo como servicio</h2>
 <p>Con el modelo cargado y una función que construye la fila, montar una API es sorprendentemente poco código. Este ejemplo usa <code>HTTP.jl</code>, que ya conocemos del <a href="../../parts/dataframes/basics.html">capítulo de carga de datos</a>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">HTTP</span>, <span class="bu">JSON</span>, <span class="bu">MLJ</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -650,16 +673,16 @@ Advertencia
 </div>
 </div>
 </section>
-<section id="empaquetar-en-lugar-de-improvisar" class="level2" data-number="12.6">
-<h2 data-number="12.6" class="anchored" data-anchor-id="empaquetar-en-lugar-de-improvisar"><span class="header-section-number">12.6</span> Empaquetar en lugar de improvisar</h2>
+<section id="empaquetar-en-lugar-de-improvisar" class="level2" data-number="14.6">
+<h2 data-number="14.6" class="anchored" data-anchor-id="empaquetar-en-lugar-de-improvisar"><span class="header-section-number">14.6</span> Empaquetar en lugar de improvisar</h2>
 <p>Un fichero suelto con funciones no es un despliegue. Julia trae la noción de paquete de serie, y <code>PkgTemplates.jl</code> genera la estructura completa:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">PkgTemplates</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">Template</span>(; user <span class="op">=</span> <span class="st">"IraitzM"</span>, plugins <span class="op">=</span> [<span class="fu">Git</span>(), <span class="fu">GitHubActions</span>(), <span class="fu">Codecov</span>()])(<span class="st">"TitanicAPI"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Eso crea un proyecto con su <code>src/</code>, su <code>test/</code>, su <code>Project.toml</code> propio y su integración continua. A partir de ahí, el modelo se carga en el arranque del módulo, la lógica de predicción vive en funciones probadas con <code>Test.jl</code> y el servicio es una dependencia más.</p>
 </section>
-<section id="y-el-argumento-de-los-dos-lenguajes" class="level2" data-number="12.7">
-<h2 data-number="12.7" class="anchored" data-anchor-id="y-el-argumento-de-los-dos-lenguajes"><span class="header-section-number">12.7</span> Y el argumento de los dos lenguajes</h2>
+<section id="y-el-argumento-de-los-dos-lenguajes" class="level2" data-number="14.7">
+<h2 data-number="14.7" class="anchored" data-anchor-id="y-el-argumento-de-los-dos-lenguajes"><span class="header-section-number">14.7</span> Y el argumento de los dos lenguajes</h2>
 <p>Llegados aquí conviene volver sobre la promesa del principio. El pipeline que hemos servido es el mismo objeto que entrenamos y evaluamos, escrito en el mismo lenguaje, sin reimplementar nada. No ha habido traducción a otro lenguaje ni una versión “de producción” distinta de la de investigación.</p>
 <p>Para casos donde el arranque del intérprete sea un problema, como una función que se invoca en frío muchas veces, Julia ofrece <a href="https://julialang.github.io/PackageCompiler.jl/stable/">PackageCompiler.jl</a> para generar imágenes de sistema precompiladas y, desde la versión 1.12, <code>juliac</code> para producir ejecutables. Es la pieza que faltaba para que el argumento se sostenga de punta a punta.</p>
 <p>En el <a href="../../parts/produccion/monitorizacion.html">capítulo siguiente</a> veremos que desplegar no es el final: un modelo en producción se degrada aunque nadie toque el código.</p>
@@ -1070,13 +1093,13 @@ Advertencia
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../../parts/preparacion/pipelines.html" class="pagination-link" aria-label="Pipelines">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Pipelines</span></span>
+      <a href="../../parts/modelado/evaluacion.html" class="pagination-link" aria-label="Ajuste y evaluación con criterio">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Ajuste y evaluación con criterio</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../../parts/produccion/monitorizacion.html" class="pagination-link" aria-label="Cuando el modelo se degrada">
-        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Cuando el modelo se degrada</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Cuando el modelo se degrada</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
