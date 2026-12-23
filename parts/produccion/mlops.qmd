@@ -168,4 +168,4 @@ Ninguno de esos puntos es exótico y casi todos cuestan poco si se plantean desd
 
 ## Hasta aquí
 
-Con esta parte cerramos el recorrido completo del ciclo de vida, desde leer un CSV hasta vigilar un modelo desplegado, sin salir de Julia en ningún momento. Quedan pendientes las fases de modelado y evaluación, que desarrollaremos con detalle en próximas entregas: comparar familias de modelos, ajustar hiperparámetros y elegir métricas con criterio.
+Con esta parte cerramos el recorrido completo del ciclo de vida, desde leer un CSV hasta vigilar un modelo desplegado, sin salir de Julia en ningún momento. Si quieres profundizar en el contraste de rendimiento frente a Python en datos tabulares y *deep learning*, puedes continuar con los apéndices al final del libro.

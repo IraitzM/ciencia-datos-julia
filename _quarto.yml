@@ -61,6 +61,11 @@ book:
       - parts/preparacion/codificacion.qmd
       - parts/preparacion/pipelines.qmd
 
+    - part: "Modelado y evaluación"
+      chapters:
+      - parts/modelado/modelos.qmd
+      - parts/modelado/evaluacion.qmd
+
     - part: "Puesta en producción"
       chapters:
       - parts/produccion/despliegue.qmd
@@ -83,7 +88,6 @@ format:
     theme: 
      - cosmo
      - style.scss
-    code-link: true
 
 # Some SEO
 metadata:

@@ -10,7 +10,7 @@ Libro guía sobre cómo usar este lenguaje de programación para ciencia de dato
 
 | Herramienta | Versión |
 |---|---|
-| [Julia](https://julialang.org/downloads/) | 1.11 o superior (probado con 1.12) |
+| [Julia](https://julialang.org/downloads/) | 1.11 o superior (probado con 1.13) |
 | [Quarto](https://quarto.org/docs/download/) | **1.7 o superior** |
 
 > [!IMPORTANT]
@@ -41,7 +41,10 @@ están versionados precisamente para que el entorno sea reproducible.
 | `parts/firststeps/` | Sintaxis, flujos, módulos y sistema de ficheros |
 | `parts/dataframes/` | Carga de datos, análisis preliminar y exploratorio |
 | `parts/preparacion/` | Separación train/test, codificación y pipelines con MLJ |
+| `parts/modelado/` | Comparación de familias de modelos, ajuste y evaluación |
 | `parts/produccion/` | Despliegue, monitorización de deriva y MLOps |
+| `parts/apendices/` | Benchmarks comparativos Julia vs. Python (tabular y *deep learning*) |
+| `scripts/` | Scripts reproducibles de los benchmarks |
 | `_ciclo/` | Diagrama del ciclo de vida, incluido al inicio de cada parte |
 | `data/` | Conjuntos de datos usados por los capítulos |
 | `_freeze/` | Resultados congelados de la ejecución (ver más abajo) |

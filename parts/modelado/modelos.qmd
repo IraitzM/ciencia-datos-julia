@@ -1,0 +1,172 @@
+---
+title: "Comparar familias de modelos"
+format:
+  html:
+    code-fold: false
+engine: julia
+---
+
+Al final de la parte anterior cerramos con un pipeline completo: imputación, escalado, codificación y una regresión logística como último eslabón. La ventaja de haberlo empaquetado así es que ahora comparar modelos distintos consiste en cambiar únicamente esa última etapa y evaluarlos bajo exactamente las mismas reglas.
+
+{{< include ../../_ciclo/modelado.qmd >}}
+
+Antes de saltar a modelos complejos conviene tener claro qué estamos haciendo: **entrenar siempre sobre `Xtrain`, comparar con validación cruzada sobre `Xtrain`, y reservar `Xtest` intacto para el veredicto final**. Si elegimos modelo mirando el conjunto de test, `Xtest` deja de medir capacidad de generalización y pasa a ser parte del ajuste.
+
+```{julia}
+#| echo: false
+#| output: false
+
+data_path = "../../data/"
+```
+
+```{julia}
+#| code-fold: true
+#| code-summary: "Preparamos los datos con la misma partición del libro"
+
+using CSV, DataFrames, MLJ, Statistics, CategoricalArrays
+
+df = CSV.read(joinpath(data_path, "titanic.csv"), DataFrame)
+select!(df, Not([:PassengerId, :Name, :Ticket, :Cabin, :Embarked]))
+df.Survived = coerce(df.Survived, Multiclass)
+
+y, X = unpack(df, ==(:Survived))
+X = coerce(X, :Pclass => OrderedFactor, :Sex => Multiclass)
+levels!(X.Pclass, [3, 2, 1])
+
+(Xtrain, Xtest), (ytrain, ytest) = partition(
+    (X, y), 0.7, multi = true, shuffle = true, stratify = y, rng = 1234
+)
+
+nrow(Xtrain), nrow(Xtest)
+```
+
+## Empezar por una línea base
+
+El primer modelo de cualquier proyecto no debería ser el más sofisticado, sino el más tonto. Un clasificador constante predice siempre la distribución de clases del entrenamiento, sin mirar ni una sola variable.
+
+Sirve para dos cosas: comprobar que el resto de la cadena funciona y saber cuál es el suelo mínimo que cualquier modelo serio debe superar con holgura.
+
+```{julia}
+base = ConstantClassifier()
+metricas = [accuracy, log_loss, auc]
+```
+
+::: {.callout-note}
+## `ConstantClassifier` y `accuracy`
+
+Fijaos en que `ConstantClassifier` es un modelo *probabilístico* (devuelve las proporciones de cada clase). Como `accuracy` espera etiquetas discretas, para evaluar `accuracy` junto a `log_loss` y `auc` sobre un modelo probabilístico en una misma llamada a `evaluate` conviene explicitar qué operación corresponde a cada métrica mediante `operations`.
+:::
+
+Definimos una función auxiliar que evalúa cada candidato sobre exactamente los mismos cinco pliegues estratificados:
+
+```{julia}
+operaciones = [predict_mode, predict, predict]
+
+function evaluar_modelo(nombre, modelo)
+    res = evaluate(
+        modelo, Xtrain, ytrain,
+        resampling = StratifiedCV(nfolds = 5, rng = 1234),
+        measures   = metricas,
+        operations = operaciones,
+        verbosity  = 0,
+    )
+    (
+        modelo   = nombre,
+        accuracy = round(res.measurement[1], digits = 4),
+        acc_sd   = round(std(res.per_fold[1]), digits = 4),
+        log_loss = round(res.measurement[2], digits = 4),
+        auc      = round(res.measurement[3], digits = 4),
+        auc_sd   = round(std(res.per_fold[3]), digits = 4),
+    )
+end
+
+evaluar_modelo("Constante", base)
+```
+
+En el Titanic fallece alrededor del 62 % de los pasajeros, así que un modelo que no aprende nada ya ronda el 0.62 de acierto y 0.5 de AUC. Cualquier propuesta que no mejore claramente esa cifra no aporta valor.
+
+## Tres familias sobre el mismo preprocesado
+
+Vamos a comparar tres familias con sesgos muy distintos, todas conectadas al mismo prefijo de preprocesado:
+
+1. **Regresión logística** (`MLJLinearModels`): modelo lineal regularizado. Rápido, estable y buena referencia para problemas tabulares pequeños.
+2. **Árbol de decisión** (`DecisionTree`): divide el espacio con reglas ortogonales. Fácil de interpretar, pero muy propenso al sobreajuste si no se limita su profundidad.
+3. **Bosque aleatorio** (*Random Forest*, `DecisionTree`): promedia muchos árboles entrenados sobre muestras y subconjuntos de variables aleatorios. Reduce drásticamente la varianza del árbol individual.
+
+```{julia}
+using MLJLinearModels, MLJDecisionTreeInterface
+
+RegresionLogistica = @load LogisticClassifier pkg=MLJLinearModels verbosity=0
+Arbol              = @load DecisionTreeClassifier pkg=DecisionTree verbosity=0
+Bosque             = @load RandomForestClassifier pkg=DecisionTree verbosity=0
+
+preprocesado = FillImputer() |> Standardizer() |> ContinuousEncoder()
+
+candidatos = [
+    ("Constante",           base),
+    ("Regresión logística", preprocesado |> RegresionLogistica()),
+    ("Árbol (sin límite)",  preprocesado |> Arbol(rng = 1234)),
+    ("Árbol (prof. = 4)",   preprocesado |> Arbol(max_depth = 4, rng = 1234)),
+    ("Bosque aleatorio",    preprocesado |> Bosque(n_trees = 200, rng = 1234)),
+]
+```
+
+::: {.callout-tip collapse="true"}
+## ¿Necesitan los árboles escalado?
+
+En rigor, los árboles de decisión son invariantes a transformaciones monótonas de las variables numéricas: escalar `Age` o `Fare` no cambia sus cortes. Aun así, mantener el mismo prefijo `preprocesado` garantiza que todos los modelos ven exactamente las mismas columnas tras imputar y codificar, lo que simplifica la comparación justa en el benchmark.
+:::
+
+## Comparación con validación cruzada
+
+Evaluamos los cinco candidatos sobre **exactamente los mismos cinco pliegues** (`StratifiedCV(nfolds = 5, rng = 1234)`). Usar la misma semilla en `cv` no es un detalle menor: asegura que las diferencias entre filas reflejen diferencias entre modelos y no suerte en el reparto de los datos.
+
+```{julia}
+tabla_resultados = DataFrame([evaluar_modelo(nombre, modelo) for (nombre, modelo) in candidatos])
+sort!(tabla_resultados, :auc, rev = true)
+```
+
+Aquí aparecen tres lecciones clásicas en apenas diez líneas:
+
+- Un **árbol sin límite de profundidad** rinde peor que la regresión logística y con un `log_loss` altísimo: memoriza casos concretos y emite probabilidades demasiado extremas cuando se equivoca.
+- El **bosque aleatorio** logra la mejor discriminación (`auc`) y el mejor acierto (`accuracy`), aunque con mayor desviación entre pliegues.
+- La **regresión logística** sigue ganando con claridad en **calibración probabilística** (`log_loss ≈ 0.44`): si el caso de uso consume probabilidades directamente (por ejemplo para calcular un riesgo esperado), merece tanto respeto como un modelo de árboles.
+
+::: {.callout-warning}
+## Mirar siempre la dispersión
+
+Con apenas ~624 filas en `Xtrain`, cada pliegue tiene ~125 pasajeros: **un solo pasajero mal clasificado mueve el acierto en casi un punto porcentual** (`0.008`). Si dos modelos difieren en `0.01` de `accuracy` pero su desviación entre pliegues ronda `0.03`, los datos no permiten afirmar que uno sea mejor que el otro.
+:::
+
+## Comprobar si hay sobreajuste
+
+La comparación entre `Árbol (sin límite)` y `Árbol (prof. = 4)` sugiere sobreajuste, pero podemos verlo directamente midiendo el rendimiento sobre los mismos datos usados para entrenar frente a los pliegues de validación:
+
+```{julia}
+function gap_entrenamiento(nombre, modelo)
+    mach = machine(modelo, Xtrain, ytrain)
+    fit!(mach, verbosity = 0)
+    acc_train = accuracy(predict_mode(mach, Xtrain), ytrain)
+
+    res = evaluate(
+        modelo, Xtrain, ytrain,
+        resampling = StratifiedCV(nfolds = 5, rng = 1234),
+        measures   = [accuracy],
+        operations = [predict_mode],
+        verbosity  = 0,
+    )
+    acc_cv = res.measurement[1]
+    (
+        modelo    = nombre,
+        acc_train = round(acc_train, digits = 4),
+        acc_cv    = round(acc_cv, digits = 4),
+        brecha    = round(acc_train - acc_cv, digits = 4),
+    )
+end
+
+DataFrame([gap_entrenamiento(n, m) for (n, m) in candidatos[2:end]])
+```
+
+Esa columna `brecha` cuenta toda la historia: cuanto mayor es la distancia entre el acierto en entrenamiento y el acierto en validación cruzada, más se ha dedicado el modelo a memorizar ruido.
+
+En el [capítulo siguiente](evaluacion.qmd) afinaremos el mejor candidato sin tocar `Xtest` y aprenderemos a elegir métricas y umbrales de decisión acordes al problema.

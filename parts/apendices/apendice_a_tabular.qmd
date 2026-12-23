@@ -131,7 +131,7 @@ Una vez aislado el tiempo de compilación JIT inicial (*Warm-up*), se analizó e
 ### Resumen Global a 2.000.000 de Filas
 
 - **Tiempo Total de Pipeline en Caliente**: Julia completa el preprocesado y entrenamiento en **1.64 segundos**, mientras que Python requiere **10.89 segundos** (**Julia ~6.6x más rápido globalmente**).
-- **Arranque Frío vs. Caliente**: Python mantiene la ventaja en scripts de un solo uso por tiempo de carga de módulos (0.9s vs 2.9s + JIT). Sin embargo, en entonos de servidor, APIs o pipelines iterativos (*Warm Execution*), Julia supera drásticamente a Python a medida que escala el volumen de datos.
+- **Arranque Frío vs. Caliente**: Python mantiene la ventaja en scripts de un solo uso por tiempo de carga de módulos (0.9s vs 2.9s + JIT). Sin embargo, en entornos de servidor, APIs o pipelines iterativos (*Warm Execution*), Julia supera drásticamente a Python a medida que escala el volumen de datos.
 
 ::: {.callout-tip}
 ## Conclusión de Escalabilidad

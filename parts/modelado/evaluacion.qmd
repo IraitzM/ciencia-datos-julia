@@ -1,0 +1,204 @@
+---
+title: "Ajuste y evaluación con criterio"
+format:
+  html:
+    code-fold: false
+engine: julia
+---
+
+En el capítulo anterior vimos que la familia de modelos importa, pero que sus **hiperparámetros** importan tanto o más: un árbol sin límite perdía frente a una regresión logística, mientras que uno restringido a profundidad 4 competía con el bosque aleatorio.
+
+Ahora toca hacer dos cosas con rigor:
+
+1. **Ajustar hiperparámetros** dentro de `Xtrain`, sin contaminar el conjunto de test.
+2. **Evaluar el modelo elegido** sobre `Xtest` mirando algo más que una única cifra de `accuracy`.
+
+```{julia}
+#| echo: false
+#| output: false
+
+data_path = "../../data/"
+```
+
+```{julia}
+#| code-fold: true
+#| code-summary: "Recuperamos datos, partición y pipeline del bosque aleatorio"
+
+using CSV, DataFrames, MLJ, Statistics, CategoricalArrays, Plots
+using MLJDecisionTreeInterface
+
+df = CSV.read(joinpath(data_path, "titanic.csv"), DataFrame)
+select!(df, Not([:PassengerId, :Name, :Ticket, :Cabin, :Embarked]))
+df.Survived = coerce(df.Survived, Multiclass)
+
+y, X = unpack(df, ==(:Survived))
+X = coerce(X, :Pclass => OrderedFactor, :Sex => Multiclass)
+levels!(X.Pclass, [3, 2, 1])
+
+(Xtrain, Xtest), (ytrain, ytest) = partition(
+    (X, y), 0.7, multi = true, shuffle = true, stratify = y, rng = 1234
+)
+
+Bosque = @load RandomForestClassifier pkg=DecisionTree verbosity=0
+pipe_bosque = FillImputer() |> Standardizer() |> ContinuousEncoder() |>
+              Bosque(n_trees = 200, rng = 1234)
+```
+
+## Ajuste de hiperparámetros sin fuga
+
+En MLJ, `TunedModel` envuelve un pipeline entero y trata la búsqueda de hiperparámetros como si fuese un modelo más. Al hacer `fit!` sobre `Xtrain`, evalúa cada combinación con validación cruzada interna y reentrena finalmente la ganadora sobre todo `Xtrain`.
+
+Exploraremos dos hiperparámetros del bosque aleatorio que controlan directamente la complejidad de cada árbol:
+
+- `max_depth`: profundidad máxima (`-1` significa sin límite).
+- `min_samples_leaf`: número mínimo de pasajeros en cada hoja.
+
+```{julia}
+rango_depth = range(
+    pipe_bosque, :(random_forest_classifier.max_depth),
+    values = [3, 5, 8, -1]
+)
+rango_leaf = range(
+    pipe_bosque, :(random_forest_classifier.min_samples_leaf),
+    values = [1, 3, 5, 10]
+)
+
+modelo_ajustado = TunedModel(
+    model      = pipe_bosque,
+    resampling = StratifiedCV(nfolds = 5, rng = 1234),
+    tuning     = Grid(),
+    range      = [rango_depth, rango_leaf],
+    measure    = auc,
+)
+
+mach_ajustado = machine(modelo_ajustado, Xtrain, ytrain)
+fit!(mach_ajustado, verbosity = 0)
+
+mejor = fitted_params(mach_ajustado).best_model
+mejor_bosque = mejor.random_forest_classifier
+
+println("max_depth óptimo        : ", mejor_bosque.max_depth)
+println("min_samples_leaf óptimo : ", mejor_bosque.min_samples_leaf)
+```
+
+Con `report(mach_ajustado)` podemos inspeccionar el resultado de las 16 combinaciones evaluadas y comprobar si la ganadora destaca claramente o si varias configuraciones empatan en una meseta:
+
+```{julia}
+resultados_grid = report(mach_ajustado).history
+sort(
+    DataFrame(
+        max_depth        = [h.model.random_forest_classifier.max_depth for h in resultados_grid],
+        min_samples_leaf = [h.model.random_forest_classifier.min_samples_leaf for h in resultados_grid],
+        auc_cv           = [round(h.measurement[1], digits = 4) for h in resultados_grid],
+    ),
+    :auc_cv,
+    rev = true,
+) |> x -> first(x, 6)
+```
+
+::: {.callout-note}
+## Por qué optimizamos `auc` y no `accuracy`
+
+`accuracy` cambia a saltos según el umbral de corte (por defecto 0.5) y oculta si las probabilidades están bien ordenadas. `auc` y `log_loss` son más suaves y estables para seleccionar modelos; el umbral de decisión se elige después, en función del coste real de cada tipo de error.
+:::
+
+## Veredicto final sobre `Xtest`
+
+Ahora sí, por primera y única vez en todo el flujo de modelado, abrimos `Xtest`.
+
+```{julia}
+probs_test = predict(mach_ajustado, Xtest)
+pred_test  = predict_mode(mach_ajustado, Xtest)
+
+println("Accuracy : ", round(accuracy(pred_test, ytest), digits = 4))
+println("Log loss : ", round(log_loss(probs_test, ytest), digits = 4))
+println("AUC      : ", round(auc(probs_test, ytest), digits = 4))
+```
+
+La distancia entre el `auc` obtenido en la búsqueda por validación cruzada y el `auc` sobre `Xtest` nos indica si la selección se generaliza bien.
+
+## Más allá de `accuracy`: matriz de confusión
+
+El acierto global mezcla dos errores muy distintos:
+
+- **Falso positivo (FP)**: predecir supervivencia cuando el pasajero no sobrevivió.
+- **Falso negativo (FN)**: predecir fallecimiento cuando sí sobrevivió.
+
+```{julia}
+confusion_matrix(pred_test, ytest)
+```
+
+En problemas desbalanceados o con costes asimétricos (diagnóstico médico, detección de fraude, mantenimiento predictivo), el acierto global puede engañar por completo: un modelo que ignore la clase minoritaria puede presumir de un 98 % de `accuracy` y ser totalmente inútil.
+
+Por eso conviene acompañar la matriz de confusión con métricas específicas sobre la clase positiva (`1`):
+
+```{julia}
+prob_clase_1 = [pdf(p, 1) for p in probs_test]
+
+function metricas_umbral(probs, yreal, umbral)
+    pred = [p >= umbral ? 1 : 0 for p in probs]
+    real = Int.(levelcode.(yreal)) .- 1
+
+    tp = count((pred .== 1) .& (real .== 1))
+    fp = count((pred .== 1) .& (real .== 0))
+    fn = count((pred .== 0) .& (real .== 1))
+    tn = count((pred .== 0) .& (real .== 0))
+
+    precision = tp + fp == 0 ? 0.0 : tp / (tp + fp)
+    recall    = tp + fn == 0 ? 0.0 : tp / (tp + fn)
+    f1        = precision + recall == 0 ? 0.0 : 2 * precision * recall / (precision + recall)
+    acc       = (tp + tn) / length(real)
+
+    (
+        umbral    = umbral,
+        accuracy  = round(acc, digits = 3),
+        precision = round(precision, digits = 3),
+        recall    = round(recall, digits = 3),
+        f1        = round(f1, digits = 3),
+        fp        = fp,
+        fn        = fn,
+    )
+end
+
+DataFrame([metricas_umbral(prob_clase_1, ytest, u) for u in [0.3, 0.4, 0.5, 0.6, 0.7]])
+```
+
+## Curva ROC y elección del umbral
+
+La curva ROC resume el compromiso entre acertar positivos (*True Positive Rate* o *recall*) y cometer falsas alarmas (*False Positive Rate*) a medida que movemos el umbral desde 1 hasta 0.
+
+```{julia}
+#| label: fig-roc
+#| fig-cap: "Curva ROC del bosque aleatorio ajustado sobre el conjunto de test"
+
+fprs, tprs, _ = roc_curve(probs_test, ytest)
+auc_val = round(auc(probs_test, ytest), digits = 3)
+
+plot(
+    fprs, tprs,
+    label     = "Bosque ajustado (AUC = $(auc_val))",
+    xlabel    = "Tasa de falsos positivos (FPR)",
+    ylabel    = "Tasa de verdaderos positivos (TPR / Recall)",
+    linewidth = 2,
+    legend    = :bottomright,
+)
+plot!([0, 1], [0, 1], linestyle = :dash, color = :gray, label = "Azar (AUC = 0.5)")
+```
+
+::: {.callout-tip}
+## Separar el modelo de la política de decisión
+
+El modelo aprende **probabilidades**. Convertir esa probabilidad en un "sí" o un "no" depende del umbral, y ese umbral es una decisión de negocio, no del algoritmo. En un sistema real conviene guardar el modelo probabilístico y dejar el umbral en la configuración de servicio para poder recalibrarlo sin reentrenar.
+:::
+
+::: {.callout-important}
+## Recordatorio metodológico
+
+El conjunto `Xtest` debe utilizarse **una sola vez** para reportar la estimación final. Si después de ver estos resultados volvemos atrás a probar nuevos modelos o a elegir un umbral fino mirando `Xtest`, ese umbral debería validarse también dentro de `Xtrain` (por ejemplo usando predicciones *out-of-fold*).
+:::
+
+## Listos para producción
+
+Con esto cerramos el recorrido completo de **Modelado y evaluación**: tenemos una línea base, una comparativa justa entre familias de modelos con validación cruzada, ajuste de hiperparámetros encapsulado dentro del pipeline y una evaluación final honesta más allá del acierto global.
+
+En la [parte siguiente](../produccion/despliegue.qmd) sacaremos el pipeline entrenado del documento para servirlo, monitorizarlo y mantenerlo trazable en producción.

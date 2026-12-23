@@ -7,7 +7,7 @@ format:
 engine: julia
 ---
 
-En este apéndice comparamos el desempeño de **Julia** (`Flux.jl` + `Zygote.jl`) frente a **Python** (`PyTorch`) en un pipeline de optimización iterativa mediante redes neuronales (*deep learning*). A diferencia del Apéndice A —donde ambos lenguajes delegaban gran parte del cómputo en backends C/C++ (LightGBM, NumPy)—, aquí el código de usuario **controla el bucle de entrenamiento completo**, incluyendo la diferenciación automática (AD) y las actualizaciones de parámetros.
+En este apéndice comparamos el desempeño de **Julia** (`Flux.jl` + `Zygote.jl`) frente a **Python** (`PyTorch`) en un pipeline de optimización iterativa mediante redes neuronales (*deep learning*). A diferencia del Apéndice A —donde ambos lenguajes delegaban gran parte del cómputo en librerías compiladas de regresión lineal/álgebra lineal (`MLJLinearModels` / `scikit-learn`)—, aquí el código de usuario **controla el bucle de entrenamiento completo**, incluyendo la diferenciación automática (AD) y las actualizaciones de parámetros.
 
 Este es precisamente el escenario donde la diferencia de rendimiento entre lenguajes se manifiesta con mayor claridad.
 

@@ -165,4 +165,4 @@ Interpretar coeficientes de una regresión logística tiene más matices de los 
 
 Cerramos la parte de preparación con un objeto único que encapsula todo el tratamiento de los datos y el modelo, que se puede validar de forma honesta y que se puede guardar y volver a cargar tal cual.
 
-Eso es justo lo que hace falta para la siguiente fase. Con el pipeline como unidad de trabajo, comparar modelos deja de ser el ejercicio de fontanería que supone repetir el preprocesado para cada candidato, y se convierte en sustituir la última etapa de la cadena. En la próxima parte cambiaremos esa última etapa por árboles, conjuntos de árboles y otros modelos, y aprenderemos a elegir entre ellos con criterio.
+Eso es justo lo que hace falta para la siguiente fase. Con el pipeline como unidad de trabajo, comparar modelos deja de ser el ejercicio de fontanería que supone repetir el preprocesado para cada candidato, y se convierte en sustituir la última etapa de la cadena. En la [parte siguiente](../modelado/modelos.qmd) cambiaremos esa última etapa por árboles, conjuntos de árboles y otros modelos, y aprenderemos a elegir entre ellos con criterio.
